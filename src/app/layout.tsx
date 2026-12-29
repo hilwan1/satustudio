@@ -1,0 +1,75 @@
+import type { Metadata, Viewport } from "next";
+import { Plus_Jakarta_Sans } from "next/font/google";
+import { siteController } from "@/controllers/SiteController";
+import "./globals.css";
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-plus-jakarta",
+  display: "swap",
+});
+
+const profile = siteController.getPortfolioViewModel().profile;
+
+export const metadata: Metadata = {
+  metadataBase: new URL(profile.baseUrl),
+  title: {
+    default: `${profile.brandName} | Jasa Pembuatan Website & Portofolio`,
+    template: `%s | ${profile.brandName}`,
+  },
+  description: profile.description,
+  keywords: [
+    "jasa pembuatan website",
+    "jasa web indonesia",
+    "pembuatan website next.js",
+    "company profile bisnis",
+    "landing page umkm",
+    "satustudio.id",
+  ],
+  authors: [{ name: profile.brandName, url: profile.baseUrl }],
+  creator: profile.brandName,
+  alternates: {
+    canonical: profile.baseUrl,
+  },
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    siteName: profile.brandName,
+    url: profile.baseUrl,
+    title: `${profile.brandName} | Jasa Pembuatan Website & Portofolio`,
+    description: profile.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${profile.brandName} | Jasa Pembuatan Website & Portofolio`,
+    description: profile.description,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#3E6256",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="id" className={plusJakartaSans.variable}>
+      <body className="min-h-screen bg-canvas text-body font-sans antialiased">
+        <a href="#konten-utama" className="skip-link">
+          Lewati ke konten utama
+        </a>
+        {children}
+      </body>
+    </html>
+  );
+}
