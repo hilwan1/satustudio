@@ -34,7 +34,7 @@ export interface ProjectDTO {
   challenge: string;
   approach: string;
   outcomeNote: string;
-  demoUrl: string;
+  demoUrl?: string;
   coverImage: string;
   coverAlt: string;
   testimonialLabel?: string;

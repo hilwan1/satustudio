@@ -22,7 +22,7 @@ export class Project extends StudioEntity<ProjectDTO> {
   readonly challenge: string;
   readonly approach: string;
   readonly outcomeNote: string;
-  readonly demoUrl: string;
+  readonly demoUrl?: string;
   readonly coverImage: string;
   readonly coverAlt: string;
   readonly testimonialLabel?: string;

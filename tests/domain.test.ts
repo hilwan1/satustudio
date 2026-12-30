@@ -26,15 +26,16 @@ test("ContrastColor verifies #3E6256 meets WCAG AA on white and soft tint", () =
 
 test("StudioRepository filters projects accurately by category and search", () => {
   const all = repo.listProjects();
-  assert.equal(all.length, 5);
+  assert.equal(all.length, 7);
 
   const landing = repo.filterProjects("landing-page");
   assert.equal(landing.length, 1);
   assert.equal(landing[0]?.slug, "abadirent");
 
   const profile = repo.filterProjects("company-profile");
-  assert.equal(profile.length, 1);
-  assert.equal(profile[0]?.slug, "penerbit-berkisah");
+  assert.equal(profile.length, 2);
+  assert.ok(profile.some((p) => p.slug === "penerbit-berkisah"));
+  assert.ok(profile.some((p) => p.slug === "bayora"));
 
   const byTech = repo.filterProjects("web-kustom", "python");
   assert.equal(byTech.length, 1);
@@ -44,18 +45,25 @@ test("StudioRepository filters projects accurately by category and search", () =
   assert.equal(nextalent.length, 1);
   assert.equal(nextalent[0]?.slug, "nextalent");
 
+  const astra = repo.filterProjects("web-kustom", "postgresql");
+  assert.equal(astra.length, 1);
+  assert.equal(astra[0]?.slug, "astra-ecommerce");
+
   const laravel13 = repo.filterProjects("semua", "laravel 13");
-  assert.equal(laravel13.length, 1);
-  assert.equal(laravel13[0]?.slug, "kayzura-tour-and-travel");
+  assert.equal(laravel13.length, 2);
+  assert.ok(laravel13.some((p) => p.slug === "kayzura-tour-and-travel"));
+  assert.ok(laravel13.some((p) => p.slug === "bayora"));
 
   const empty = repo.filterProjects("web-kustom", "tidak-ada-kata-ini");
   assert.equal(empty.length, 0);
 
   for (const project of all) {
-    assert.ok(
-      project.demoUrl.startsWith("https://"),
-      `Expected https demoUrl for ${project.slug}`,
-    );
+    if (project.demoUrl !== undefined) {
+      assert.ok(
+        project.demoUrl.startsWith("https://"),
+        `Expected https demoUrl for ${project.slug}`,
+      );
+    }
   }
 });
 
@@ -136,7 +144,7 @@ test("SeoController generates structured graph, sitemap, and robots config", () 
     repo.listServices(),
     repo.listBlogPosts(),
   );
-  assert.equal(sitemap.length, 15);
+  assert.equal(sitemap.length, 17);
   const robots = site.seo.buildRobotsConfig();
   assert.ok(robots.sitemap?.toString().endsWith("/sitemap.xml"));
 });

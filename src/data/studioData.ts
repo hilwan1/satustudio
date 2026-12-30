@@ -236,6 +236,54 @@ export const PROJECTS_DATA: Array<Omit<ProjectDTO, "categoryLabel">> = [
     coverImage: "/portofolio/nextalent.webp",
     coverAlt: "Tampilan website job portal berbasis AI Nextalent",
   },
+  {
+    id: "prj-bayora",
+    slug: "bayora",
+    title: "Bayora",
+    category: "company-profile",
+    summary:
+      "Website company profile jasa tour and travel yang menyewakan paket armada dan paket wisata, dilengkapi form booking singkat langsung ke admin, artikel, serta galeri wisata menggunakan Laravel 13, Vite, Livewire, dan MySQL.",
+    subjectLabel: "Proyek klien: jasa tour and travel",
+    isDemoConcept: false,
+    deliverables: [
+      "Halaman profil usaha, daftar paket armada, dan katalog paket wisata",
+      "Form booking singkat yang langsung mengirimkan pesanan ke admin",
+      "Fitur artikel dan galeri dokumentasi wisata berbasis Laravel 13, Vite, Livewire, dan MySQL",
+    ],
+    stack: ["Laravel 13", "Vite", "Livewire", "MySQL"],
+    challenge:
+      "Calon wisatawan perlu melihat pilihan armada, paket wisata, artikel, dan galeri destinasi lalu mengirim permintaan booking dengan cepat tanpa alur panjang.",
+    approach:
+      "Membangun website menggunakan Laravel 13, Vite, Livewire, dan MySQL agar konten wisata, galeri, artikel, serta data booking masuk ke admin secara terpusat.",
+    outcomeNote:
+      "Menjadi etalase resmi layanan tour and travel Bayora dengan alur booking langsung ke admin. Tautan demo publik akan menyusul.",
+    coverImage: "/portofolio/bayora.webp",
+    coverAlt: "Tampilan website tour and travel Bayora",
+  },
+  {
+    id: "prj-astra-ecommerce",
+    slug: "astra-ecommerce",
+    title: "Astra Ecommerce",
+    category: "web-kustom",
+    summary:
+      "Website e-commerce kustom dengan fitur autentikasi pengguna, keranjang belanja, checkout barang, hingga pemantauan proses pesanan, dibangun memakai Next.js, TypeScript, dan PostgreSQL.",
+    subjectLabel: "Proyek web kustom: platform e-commerce",
+    isDemoConcept: false,
+    deliverables: [
+      "Sistem autentikasi pengguna dan manajemen akun pelanggan",
+      "Fitur simpan keranjang belanja serta alur checkout barang",
+      "Halaman pelacakan status dan proses pesanan berbasis Next.js, TypeScript, dan PostgreSQL",
+    ],
+    stack: ["Next.js", "TypeScript", "PostgreSQL"],
+    challenge:
+      "Platform penjualan online membutuhkan alur yang rapi dari login pengguna, pengelolaan keranjang, checkout, sampai pemantauan status pesanan dalam satu sistem terstruktur.",
+    approach:
+      "Mengembangkan aplikasi e-commerce dengan Next.js dan TypeScript yang terhubung ke database PostgreSQL untuk menjaga konsistensi data keranjang dan pesanan.",
+    outcomeNote:
+      "Menyediakan fondasi e-commerce lengkap dari autentikasi hingga pemantauan pesanan. Tautan demo publik akan menyusul.",
+    coverImage: "/portofolio/astraecommerce.webp",
+    coverAlt: "Tampilan website e-commerce Astra Ecommerce",
+  },
 ];
 
 export const CAPABILITIES_DATA: CapabilityDTO[] = [

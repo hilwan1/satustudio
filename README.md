@@ -62,6 +62,8 @@ Seluruh biaya di bawah adalah estimasi awal (*start from*). Harga akhir menyesua
 | **OrderQu** | Web Kustom | Python REST API, Laravel 12, MySQL, API Payment Gateway Integration | [orderqu.id](https://orderqu.id) |
 | **Penerbit Berkisah** | Company Profile | Laravel 12, MySQL | [penerbitberkisah.com](https://penerbitberkisah.com) |
 | **Nextalent** | Web Kustom | Laravel 12, Livewire, Alpine.js, AI API Integration, MySQL | [nextalent.my](https://nextalent.my) |
+| **Bayora** | Company Profile | Laravel 13, Vite, Livewire, MySQL | Menyusul |
+| **Astra Ecommerce** | Web Kustom | Next.js, TypeScript, PostgreSQL | Menyusul |
 
 ---
 

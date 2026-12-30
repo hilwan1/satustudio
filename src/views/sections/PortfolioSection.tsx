@@ -136,15 +136,25 @@ export function PortfolioSection({
                       : "group flex flex-col"
                   }
                 >
-                  <a
-                    href={project.demoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block w-full rounded-xl"
-                    aria-label={`Buka demo ${project.title} di tab baru`}
-                  >
-                    <ProjectPreviewArt project={project} />
-                  </a>
+                  {project.demoUrl ? (
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block w-full rounded-xl"
+                      aria-label={`Buka demo ${project.title} di tab baru`}
+                    >
+                      <ProjectPreviewArt project={project} />
+                    </a>
+                  ) : (
+                    <Link
+                      href={`/karya/${project.slug}`}
+                      className="block w-full rounded-xl"
+                      aria-label={`Lihat detail ${project.title}`}
+                    >
+                      <ProjectPreviewArt project={project} />
+                    </Link>
+                  )}
 
                   <div className="flex flex-col">
                     <div
@@ -185,15 +195,17 @@ export function PortfolioSection({
                     </p>
 
                     <div className="mt-4 flex flex-wrap items-center gap-4">
-                      <a
-                        href={project.demoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Lihat demo ${project.title} di tab baru`}
-                        className="inline-flex min-h-[44px] items-center text-sm font-medium text-ink underline underline-offset-4 hover:text-primary"
-                      >
-                        Lihat Demo
-                      </a>
+                      {project.demoUrl ? (
+                        <a
+                          href={project.demoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Lihat demo ${project.title} di tab baru`}
+                          className="inline-flex min-h-[44px] items-center text-sm font-medium text-ink underline underline-offset-4 hover:text-primary"
+                        >
+                          Lihat Demo
+                        </a>
+                      ) : null}
                       <Link
                         href={`/karya/${project.slug}`}
                         className="inline-flex min-h-[44px] items-center text-sm font-medium text-primary underline-offset-4 hover:underline"

@@ -141,15 +141,17 @@ export function Testimonials({ projects }: TestimonialsProps) {
             <p className="text-xs font-medium tracking-[0.14em] text-muted uppercase">
               {displayed.categoryLabel} · {displayed.stack.join(" · ")}
             </p>
-            <a
-              href={displayed.demoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Kunjungi website ${displayedName}`}
-              className="mt-1.5 inline-flex min-h-[32px] items-center text-xs font-medium text-primary underline-offset-4 hover:underline"
-            >
-              {displayed.demoUrl.replace(/^https?:\/\//, "")}
-            </a>
+            {displayed.demoUrl ? (
+              <a
+                href={displayed.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Kunjungi website ${displayedName}`}
+                className="mt-1.5 inline-flex min-h-[32px] items-center text-xs font-medium text-primary underline-offset-4 hover:underline"
+              >
+                {displayed.demoUrl.replace(/^https?:\/\//, "")}
+              </a>
+            ) : null}
           </div>
 
           <div

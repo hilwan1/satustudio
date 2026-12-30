@@ -148,15 +148,20 @@ export default async function KaryaDetailPage({ params }: PageProps) {
           </div>
 
           <div className="mt-10 flex flex-wrap gap-3">
-            <a
-              href={vm.project.demoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary"
+            {vm.project.demoUrl ? (
+              <a
+                href={vm.project.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary"
+              >
+                Kunjungi Demo Website
+              </a>
+            ) : null}
+            <Link
+              href="/#konsultasi"
+              className={vm.project.demoUrl ? "btn-secondary" : "btn-primary"}
             >
-              Kunjungi Demo Website
-            </a>
-            <Link href="/#konsultasi" className="btn-secondary">
               Diskusikan Proyek Serupa
             </Link>
             <Link href="/karya" className="btn-secondary">
