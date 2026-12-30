@@ -10,10 +10,18 @@ import type {
 } from "../models/types.ts";
 
 // Edit this file to replace demo concepts and contact placeholders with real studio data.
+const SITE_BASE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "https://satustudio.id");
+
 export const STUDIO_PROFILE: StudioProfileDTO = {
   brandName: "satustudio.id",
   domain: "satustudio.id",
-  baseUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://satustudio.id",
+  baseUrl: SITE_BASE_URL,
   tagline: "Jasa pembuatan website rapi, cepat, dan siap dicari di Google.",
   description:
     "satustudio.id membangun website bisnis, company profile, dan aplikasi web kustom dengan arsitektur Next.js yang ramah SEO, tampilan responsif, serta kode yang mudah dirawat.",

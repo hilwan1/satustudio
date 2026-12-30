@@ -11,6 +11,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 const profile = siteController.getPortfolioViewModel().profile;
+const defaultOgImage = "/portofolio/bayora.webp";
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.baseUrl),
@@ -39,11 +40,20 @@ export const metadata: Metadata = {
     url: profile.baseUrl,
     title: `${profile.brandName} | Jasa Pembuatan Website & Portofolio`,
     description: profile.description,
+    images: [
+      {
+        url: defaultOgImage,
+        width: 1080,
+        height: 720,
+        alt: `${profile.brandName} - Portofolio Website Bayora`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${profile.brandName} | Jasa Pembuatan Website & Portofolio`,
     description: profile.description,
+    images: [defaultOgImage],
   },
   robots: {
     index: true,

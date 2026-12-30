@@ -26,7 +26,9 @@ export class SeoController {
     image?: string;
   }): Metadata {
     const url = this.absoluteUrl(options.path ?? "/");
-    const imageUrl = options.image ? this.absoluteUrl(options.image) : undefined;
+    const imageUrl = this.absoluteUrl(
+      options.image ?? "/portofolio/bayora.webp",
+    );
     return {
       title: options.title,
       description: options.description,
@@ -38,13 +40,20 @@ export class SeoController {
         siteName: this.profile.brandName,
         locale: "id_ID",
         type: options.type ?? "website",
-        ...(imageUrl ? { images: [{ url: imageUrl, width: 1080, height: 720, alt: options.title }] } : {}),
+        images: [
+          {
+            url: imageUrl,
+            width: 1080,
+            height: 720,
+            alt: options.title,
+          },
+        ],
       },
       twitter: {
         card: "summary_large_image",
         title: options.title,
         description: options.description,
-        ...(imageUrl ? { images: [imageUrl] } : {}),
+        images: [imageUrl],
       },
     };
   }
