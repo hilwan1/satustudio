@@ -26,7 +26,7 @@ test("ContrastColor verifies #3E6256 meets WCAG AA on white and soft tint", () =
 
 test("StudioRepository filters projects accurately by category and search", () => {
   const all = repo.listProjects();
-  assert.equal(all.length, 4);
+  assert.equal(all.length, 5);
 
   const landing = repo.filterProjects("landing-page");
   assert.equal(landing.length, 1);
@@ -39,6 +39,10 @@ test("StudioRepository filters projects accurately by category and search", () =
   const byTech = repo.filterProjects("web-kustom", "python");
   assert.equal(byTech.length, 1);
   assert.equal(byTech[0]?.slug, "orderqu");
+
+  const nextalent = repo.filterProjects("web-kustom", "livewire");
+  assert.equal(nextalent.length, 1);
+  assert.equal(nextalent[0]?.slug, "nextalent");
 
   const laravel13 = repo.filterProjects("semua", "laravel 13");
   assert.equal(laravel13.length, 1);
@@ -132,7 +136,7 @@ test("SeoController generates structured graph, sitemap, and robots config", () 
     repo.listServices(),
     repo.listBlogPosts(),
   );
-  assert.equal(sitemap.length, 14);
+  assert.equal(sitemap.length, 15);
   const robots = site.seo.buildRobotsConfig();
   assert.ok(robots.sitemap?.toString().endsWith("/sitemap.xml"));
 });

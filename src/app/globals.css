@@ -228,6 +228,22 @@
   transform: scaleY(1);
 }
 
+.cable-pulse {
+  stroke-dasharray: 18 82;
+  stroke-dashoffset: 100;
+  animation: studio-cable-flow var(--cable-duration, 2.8s) linear
+    var(--cable-delay, 0s) infinite;
+}
+
+@keyframes studio-cable-flow {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

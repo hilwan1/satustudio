@@ -12,6 +12,13 @@ const PROGRESS_BARS = [18, 22, 28, 34, 42, 50, 58, 68, 78, 90, 100];
 
 const ARCH_NODES = ["Model", "Repo", "Ctrl", "View"];
 
+const ORDER_STEPS = [
+  { num: "01", title: "Pilih Layanan", desc: "Landing, Compro, atau Custom" },
+  { num: "02", title: "Kirim Brief", desc: "Lewat form atau WhatsApp" },
+  { num: "03", title: "Desain & Kode", desc: "Dikerjakan sesuai kesepakatan" },
+  { num: "04", title: "Uji & Rilis", desc: "Serah terima kode & domain" },
+];
+
 const MODULE_TILES = ["HTML", "SEO", "UI", "API", "Kode", "DB", "SSL", "OG", "Git"];
 const OUTER_MODULE_INDICES = [0, 1, 2, 5, 8, 7, 6, 3];
 
@@ -19,28 +26,148 @@ const STACK_NODES: Array<{
   key: TechKey;
   label: string;
   pos: string;
-  duration: string;
+  path: string;
   delay: string;
 }> = [
-  { key: "nextjs", label: "Next.js", pos: "left-1/2 top-0 -translate-x-1/2", duration: "4.2s", delay: "0s" },
-  { key: "laravel", label: "Laravel", pos: "left-2 top-[22%] sm:left-4", duration: "4.6s", delay: "0.4s" },
-  { key: "python", label: "Python", pos: "right-2 top-[22%] sm:right-4", duration: "4.4s", delay: "0.2s" },
-  { key: "php", label: "PHP", pos: "left-2 bottom-[20%] sm:left-4", duration: "4.1s", delay: "0.6s" },
-  { key: "mysql", label: "MySQL", pos: "right-2 bottom-[20%] sm:right-4", duration: "4.8s", delay: "0.3s" },
-  { key: "figma", label: "Figma", pos: "bottom-0 left-1/2 -translate-x-1/2", duration: "4.5s", delay: "0.5s" },
+  {
+    key: "nextjs",
+    label: "Next.js",
+    pos: "left-[120px] top-[2px]",
+    path: "M 140 22 L 140 98",
+    delay: "0s",
+  },
+  {
+    key: "laravel",
+    label: "Laravel",
+    pos: "left-[10px] top-[36px]",
+    path: "M 30 56 C 88 56, 86 94, 140 94",
+    delay: "0.45s",
+  },
+  {
+    key: "python",
+    label: "Python",
+    pos: "left-[230px] top-[36px]",
+    path: "M 250 56 C 192 56, 194 94, 140 94",
+    delay: "0.9s",
+  },
+  {
+    key: "php",
+    label: "PHP",
+    pos: "left-[10px] top-[120px]",
+    path: "M 30 140 C 88 140, 86 102, 140 102",
+    delay: "1.35s",
+  },
+  {
+    key: "mysql",
+    label: "MySQL",
+    pos: "left-[230px] top-[120px]",
+    path: "M 250 140 C 192 140, 194 102, 140 102",
+    delay: "1.8s",
+  },
+  {
+    key: "figma",
+    label: "Figma",
+    pos: "left-[120px] top-[154px]",
+    path: "M 140 174 L 140 98",
+    delay: "2.25s",
+  },
 ];
 
-const CODE_SNIPPETS = {
-  sebelum: `// Validasi bercampur di komponen UI
-if (!name || !email.includes('@')) {
-  alert('Input salah');
-  return;
-}`,
-  sesudah: `// Logika terpisah lewat InquiryController
-const result = inquiryController.submit(body);
-return NextResponse.json(result, {
-  status: result.ok ? 200 : 422,
-});`,
+type TokenTone =
+  | "plain"
+  | "comment"
+  | "keyword"
+  | "fn"
+  | "str"
+  | "num"
+  | "type"
+  | "prop";
+
+interface CodeLine {
+  tokens: Array<[string, TokenTone?, boolean?]>;
+  isError?: boolean;
+}
+
+const TOKEN_CLASSES: Record<TokenTone, string> = {
+  plain: "text-ink",
+  comment: "italic text-[#59625d]",
+  keyword: "font-medium text-[#7c3a84]",
+  fn: "text-[#1d5a8a]",
+  str: "text-[#2d6a4f]",
+  num: "text-[#9e4a16]",
+  type: "text-[#0f6a6b]",
+  prop: "text-[#8b2e3a]",
+};
+
+const CODE_SNIPPETS: Record<"sebelum" | "sesudah", CodeLine[]> = {
+  sebelum: [
+    { tokens: [["// Validasi bercampur di komponen UI", "comment"]] },
+    {
+      isError: true,
+      tokens: [
+        ["if", "keyword"],
+        [" (!name || "],
+        ["!email.", "plain", true],
+        ["includes", "fn", true],
+        ["(", "plain", true],
+        ["'@'", "str", true],
+        [")", "plain", true],
+        [") {"],
+      ],
+    },
+    {
+      isError: true,
+      tokens: [
+        ["  "],
+        ["alert", "fn", true],
+        ["(", "plain", true],
+        ["'Input salah'", "str", true],
+        [")", "plain", true],
+        [";"],
+      ],
+    },
+    {
+      tokens: [
+        ["  "],
+        ["return", "keyword"],
+        [";"],
+      ],
+    },
+    { tokens: [["}"]] },
+  ],
+  sesudah: [
+    { tokens: [["// Logika terpisah lewat InquiryController", "comment"]] },
+    {
+      tokens: [
+        ["const", "keyword"],
+        [" result = inquiryController."],
+        ["submit", "fn"],
+        ["(body);"],
+      ],
+    },
+    {
+      tokens: [
+        ["return", "keyword"],
+        [" "],
+        ["NextResponse", "type"],
+        ["."],
+        ["json", "fn"],
+        ["(result, {"],
+      ],
+    },
+    {
+      tokens: [
+        ["  "],
+        ["status", "prop"],
+        [": result.ok ? "],
+        ["200", "num"],
+        [" : "],
+        ["422", "num"],
+        [","],
+      ],
+    },
+    { tokens: [["});"]] },
+  ],
 };
 
 // Card motion and floating stack logos are explicitly requested by the owner.
@@ -50,10 +177,22 @@ export function WhyChooseSection({ profile }: WhyChooseSectionProps) {
   const [activeNode, setActiveNode] = useState(2);
   const [moduleStep, setModuleStep] = useState(0);
   const [codeTab, setCodeTab] = useState<"sebelum" | "sesudah">("sesudah");
+  const [stepsOpen, setStepsOpen] = useState(false);
+  const [stepsAuto, setStepsAuto] = useState(true);
+  const [activeOrderStep, setActiveOrderStep] = useState(0);
+  const [activeStackIdx, setActiveStackIdx] = useState(0);
 
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
+
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (prefersReduced) {
+      setStepsOpen(true);
+      setStepsAuto(false);
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -76,11 +215,28 @@ export function WhyChooseSection({ profile }: WhyChooseSectionProps) {
     const modTimer = window.setInterval(() => {
       setModuleStep((prev) => (prev + 1) % OUTER_MODULE_INDICES.length);
     }, 1200);
+    const stackTimer = window.setInterval(() => {
+      setActiveStackIdx((prev) => (prev + 1) % STACK_NODES.length);
+    }, 1800);
     return () => {
       window.clearInterval(archTimer);
       window.clearInterval(modTimer);
+      window.clearInterval(stackTimer);
     };
   }, [inView]);
+
+  useEffect(() => {
+    if (!inView || !stepsAuto) return;
+    const openDelay = window.setTimeout(() => setStepsOpen(true), 450);
+    const cycleTimer = window.setInterval(() => {
+      setStepsOpen((prev) => !prev);
+      setActiveOrderStep((prev) => (prev + 1) % ORDER_STEPS.length);
+    }, 2800);
+    return () => {
+      window.clearTimeout(openDelay);
+      window.clearInterval(cycleTimer);
+    };
+  }, [inView, stepsAuto]);
 
   const highlightedModuleIdx = OUTER_MODULE_INDICES[moduleStep];
 
@@ -192,33 +348,89 @@ export function WhyChooseSection({ profile }: WhyChooseSectionProps) {
             style={{ transitionDelay: "140ms" }}
             className="why-card flex flex-col justify-between rounded-2xl bg-gradient-to-br from-primary to-primary-dark p-6 text-canvas hover:shadow-[0_14px_34px_rgba(47,76,66,0.28)] sm:p-7 md:col-span-2 lg:col-span-1 lg:row-span-2"
           >
-            <div className="flex flex-1 flex-col justify-center py-6">
-              <div
-                style={
-                  {
-                    "--float-base": "0px",
-                    "--float-duration": "4.8s",
-                    "--float-delay": "0.1s",
-                  } as CSSProperties
-                }
-                className="tech-float rounded-xl border border-canvas/20 bg-canvas/10 p-4"
-              >
-                <div className="flex items-start gap-3">
-                  <span
-                    aria-hidden="true"
-                    className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-canvas text-xs font-bold text-primary"
-                  >
-                    ✓
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold text-canvas">
-                      Serah terima lengkap
-                    </p>
-                    <p className="mt-0.5 text-xs text-canvas/85">
-                      Source code, metadata SEO, dan panduan pembaruan konten
-                    </p>
-                  </div>
-                </div>
+            <div className="flex flex-1 flex-col justify-center py-4">
+              <div className="mb-3 flex items-center justify-between gap-2">
+                <span className="text-xs font-medium text-canvas/85">
+                  Langkah Pemesanan
+                </span>
+                <button
+                  type="button"
+                  aria-pressed={stepsOpen}
+                  onClick={() => {
+                    setStepsAuto(false);
+                    setStepsOpen((prev) => !prev);
+                  }}
+                  className="inline-flex min-h-[30px] cursor-pointer items-center rounded-full border border-canvas/25 bg-canvas/10 px-3 text-[11px] font-medium text-canvas transition hover:bg-canvas/20"
+                >
+                  {stepsOpen ? "Tumpuk" : "Buka semua"}
+                </button>
+              </div>
+
+              <div className="relative h-[252px] w-full">
+                {ORDER_STEPS.map((step, idx) => {
+                  const isActive = idx === activeOrderStep;
+                  const openY = idx * 64;
+                  const stackY = 108 - idx * 16;
+                  const stackScale = 1 - idx * 0.05;
+                  const stackOpacity = [1, 0.86, 0.66, 0.44][idx] ?? 0.4;
+                  const zLayers = ["z-40", "z-30", "z-20", "z-10"];
+
+                  return (
+                    <button
+                      key={step.num}
+                      type="button"
+                      onClick={() => {
+                        setStepsAuto(false);
+                        setStepsOpen(true);
+                        setActiveOrderStep(idx);
+                      }}
+                      style={{
+                        transform: stepsOpen
+                          ? `translateY(${openY}px) scale(1)`
+                          : `translateY(${stackY}px) scale(${stackScale})`,
+                        opacity: stepsOpen ? 1 : stackOpacity,
+                        transitionDelay: `${idx * 45}ms`,
+                      }}
+                      className={`absolute inset-x-0 top-0 flex h-[56px] w-full cursor-pointer items-center gap-3 rounded-xl border px-3.5 text-left transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${zLayers[idx]} ${
+                        stepsOpen && isActive
+                          ? "border-canvas bg-canvas text-ink shadow-[0_8px_22px_rgba(20,25,23,0.22)]"
+                          : !stepsOpen && idx === 0
+                            ? "border-canvas bg-canvas text-ink shadow-[0_10px_26px_rgba(20,25,23,0.24)]"
+                            : "border-canvas/25 bg-[#2C473E] text-canvas hover:bg-[#35564B]"
+                      }`}
+                    >
+                      <span
+                        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[11px] font-semibold transition-opacity duration-200 ${
+                          !stepsOpen && idx > 0 ? "opacity-0" : "opacity-100"
+                        } ${
+                          (stepsOpen && isActive) || (!stepsOpen && idx === 0)
+                            ? "bg-primary text-canvas"
+                            : "bg-canvas/15 text-canvas"
+                        }`}
+                      >
+                        {step.num}
+                      </span>
+                      <span
+                        className={`min-w-0 flex-1 transition-opacity duration-200 ${
+                          !stepsOpen && idx > 0 ? "opacity-0" : "opacity-100"
+                        }`}
+                      >
+                        <span className="block truncate text-[13px] font-semibold leading-tight">
+                          {step.title}
+                        </span>
+                        <span
+                          className={`mt-0.5 block truncate text-[11px] leading-tight ${
+                            (stepsOpen && isActive) || (!stepsOpen && idx === 0)
+                              ? "text-body"
+                              : "text-canvas/80"
+                          }`}
+                        >
+                          {step.desc}
+                        </span>
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
@@ -341,9 +553,47 @@ export function WhyChooseSection({ profile }: WhyChooseSectionProps) {
                 </div>
                 <pre
                   key={codeTab}
-                  className="reveal-panel mt-3 overflow-x-auto text-xs leading-relaxed text-ink"
+                  className="reveal-panel mt-3 overflow-x-auto font-mono text-[11px] leading-[1.7] tracking-[-0.01em]"
                 >
-                  <code>{CODE_SNIPPETS[codeTab]}</code>
+                  <code className="block">
+                    {CODE_SNIPPETS[codeTab].map((line, lineIdx) => (
+                      <span
+                        key={lineIdx}
+                        className={`flex rounded-[3px] px-1 ${
+                          line.isError
+                            ? "border-l-2 border-danger bg-danger-soft"
+                            : "border-l-2 border-transparent"
+                        }`}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={`mr-2.5 inline-block w-3.5 shrink-0 select-none text-right ${
+                            line.isError
+                              ? "font-semibold text-danger"
+                              : "text-[#69726e]"
+                          }`}
+                        >
+                          {lineIdx + 1}
+                        </span>
+                        <span className="whitespace-pre">
+                          {line.tokens.map(
+                            ([text, tone = "plain", wavyError], tokenIdx) => (
+                              <span
+                                key={tokenIdx}
+                                className={`${TOKEN_CLASSES[tone]}${
+                                  wavyError
+                                    ? " underline decoration-danger decoration-wavy underline-offset-2"
+                                    : ""
+                                }`}
+                              >
+                                {text}
+                              </span>
+                            ),
+                          )}
+                        </span>
+                      </span>
+                    ))}
+                  </code>
                 </pre>
               </div>
             </div>
@@ -353,31 +603,85 @@ export function WhyChooseSection({ profile }: WhyChooseSectionProps) {
             style={{ transitionDelay: "320ms" }}
             className="why-card flex flex-col justify-between gap-5 overflow-hidden rounded-2xl border border-divider bg-canvas p-6 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_12px_30px_rgba(20,25,23,0.06)] md:col-span-2 lg:col-span-1"
           >
-            <div className="relative mx-auto flex h-[196px] w-full max-w-[290px] items-center justify-center">
+            <div className="relative mx-auto flex h-[196px] w-[280px] max-w-full items-center justify-center">
+              <svg
+                viewBox="0 0 280 196"
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 h-full w-full"
+              >
+                {STACK_NODES.map((node, idx) => {
+                  const isActive = idx === activeStackIdx;
+                  return (
+                    <g key={node.key}>
+                      <path
+                        d={node.path}
+                        fill="none"
+                        stroke={
+                          isActive
+                            ? "rgba(62, 98, 86, 0.36)"
+                            : "rgba(20, 25, 23, 0.1)"
+                        }
+                        strokeWidth={isActive ? 1.8 : 1.3}
+                        strokeLinecap="round"
+                        className="transition-colors duration-300"
+                      />
+                      <path
+                        d={node.path}
+                        pathLength={100}
+                        fill="none"
+                        stroke="#3e6256"
+                        strokeWidth={isActive ? 2.4 : 1.9}
+                        strokeLinecap="round"
+                        className="cable-pulse"
+                        style={
+                          {
+                            "--cable-duration": "2.6s",
+                            "--cable-delay": node.delay,
+                            opacity: isActive ? 1 : 0.65,
+                          } as CSSProperties
+                        }
+                      />
+                    </g>
+                  );
+                })}
+              </svg>
+
               <div
                 aria-hidden="true"
-                className="h-[124px] w-[124px] rounded-full border border-dashed border-divider"
+                className="pointer-events-none absolute h-[74px] w-[74px] rounded-[20px] border border-dashed border-primary/35"
               />
-              <div className="absolute flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-xs font-bold text-canvas shadow-[0_6px_18px_rgba(62,98,86,0.28)]">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute h-[62px] w-[62px] rounded-2xl bg-primary-soft/80"
+              />
+              <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-xs font-bold text-canvas shadow-[0_8px_20px_rgba(62,98,86,0.28)]">
                 &lt;/&gt;
               </div>
-              {STACK_NODES.map((node) => (
-                <div
-                  key={node.key}
-                  title={node.label}
-                  style={
-                    {
-                      "--float-base": "0px",
-                      "--float-duration": node.duration,
-                      "--float-delay": node.delay,
-                    } as CSSProperties
-                  }
-                  className={`tech-float absolute flex h-11 w-11 items-center justify-center rounded-2xl border border-divider bg-canvas shadow-[0_6px_16px_rgba(20,25,23,0.07)] ${node.pos}`}
-                >
-                  {renderTechIcon(node.key, "why")}
-                  <span className="sr-only">{node.label}</span>
-                </div>
-              ))}
+
+              {STACK_NODES.map((node, idx) => {
+                const isActive = idx === activeStackIdx;
+                return (
+                  <button
+                    key={node.key}
+                    type="button"
+                    title={node.label}
+                    aria-label={node.label}
+                    aria-pressed={isActive}
+                    onClick={() => setActiveStackIdx(idx)}
+                    className={`absolute z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border bg-canvas transition-all duration-300 ${node.pos} ${
+                      isActive
+                        ? "scale-105 border-primary shadow-[0_8px_20px_rgba(62,98,86,0.2)]"
+                        : "border-divider shadow-[0_4px_12px_rgba(20,25,23,0.06)] hover:border-primary/45"
+                    }`}
+                  >
+                    {renderTechIcon(node.key, "why")}
+                  </button>
+                );
+              })}
+
+              <span className="pointer-events-none absolute left-1/2 top-[131px] z-20 -translate-x-1/2 rounded-full border border-divider bg-canvas px-2.5 py-0.5 text-[11px] font-medium text-ink shadow-[0_2px_8px_rgba(20,25,23,0.06)]">
+                {STACK_NODES[activeStackIdx]?.label}
+              </span>
             </div>
 
             <div>

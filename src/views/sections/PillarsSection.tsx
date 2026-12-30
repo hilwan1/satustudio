@@ -151,7 +151,7 @@ export function PillarsSection({ services, workflow }: PillarsSectionProps) {
               {activeService ? (
                 <div
                   key={activeService.id}
-                  className="reveal-panel mt-4 border-t border-canvas/15 pt-3.5"
+                  className="reveal-panel mt-4 min-h-[106px] border-t border-canvas/15 pt-3.5"
                 >
                   <p className="text-xs leading-relaxed text-canvas/90">
                     {activeService.summary}
@@ -274,7 +274,7 @@ export function PillarsSection({ services, workflow }: PillarsSectionProps) {
               {activeStage ? (
                 <p
                   key={activeStage.id}
-                  className="reveal-panel mt-2.5 border-t border-divider pt-2 text-xs leading-snug text-muted"
+                  className="reveal-panel mt-2.5 min-h-[44px] border-t border-divider pt-2 text-xs leading-snug text-muted"
                 >
                   {activeStage.detail}
                 </p>
@@ -329,20 +329,22 @@ export function PillarsSection({ services, workflow }: PillarsSectionProps) {
                 </button>
               </div>
 
-              <div
-                className={`rounded-lg border border-divider bg-canvas p-3 shadow-[0_6px_16px_rgba(20,25,23,0.06)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  viewportMode === "desktop" ? "w-full max-w-[230px]" : "w-[116px]"
-                }`}
-              >
-                <div className="h-2 w-12 rounded bg-primary transition-all duration-300" />
+              <div className="flex h-[118px] w-full items-center justify-center">
                 <div
-                  className={`mt-2.5 grid gap-1.5 transition-all duration-500 ${
-                    viewportMode === "desktop" ? "grid-cols-3" : "grid-cols-1"
+                  className={`rounded-lg border border-divider bg-canvas p-3 shadow-[0_6px_16px_rgba(20,25,23,0.06)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    viewportMode === "desktop" ? "w-full max-w-[230px]" : "w-[116px]"
                   }`}
                 >
-                  <div className="h-5 rounded bg-surface-warm transition-all duration-300" />
-                  <div className="h-5 rounded bg-surface-warm transition-all duration-300" />
-                  <div className="h-5 rounded bg-surface-warm transition-all duration-300" />
+                  <div className="h-2 w-12 rounded bg-primary transition-all duration-300" />
+                  <div
+                    className={`mt-2.5 grid gap-1.5 transition-all duration-500 ${
+                      viewportMode === "desktop" ? "grid-cols-3" : "grid-cols-1"
+                    }`}
+                  >
+                    <div className="h-5 rounded bg-surface-warm transition-all duration-300" />
+                    <div className="h-5 rounded bg-surface-warm transition-all duration-300" />
+                    <div className="h-5 rounded bg-surface-warm transition-all duration-300" />
+                  </div>
                 </div>
               </div>
             </div>

@@ -9,6 +9,7 @@ interface PortfolioSectionProps {
   projects: ProjectDTO[];
   showFullHeader?: boolean;
   headingAs?: "h1" | "h2";
+  limit?: number;
 }
 
 const FILTER_OPTIONS: Array<{ value: ProjectCategory; label: string }> = [
@@ -22,29 +23,18 @@ export function PortfolioSection({
   projects,
   showFullHeader = false,
   headingAs = "h2",
+  limit,
 }: PortfolioSectionProps) {
   const [category, setCategory] = useState<ProjectCategory>("semua");
-  const [query, setQuery] = useState("");
 
   const filtered = useMemo(() => {
-    const needle = query.trim().toLowerCase();
-    return projects.filter((project) => {
-      if (category !== "semua" && project.category !== category) {
-        return false;
-      }
-      if (!needle) return true;
-      const haystack = [
-        project.title,
-        project.summary,
-        project.categoryLabel,
-        ...project.stack,
-      ]
-        .join(" ")
-        .toLowerCase();
-      return haystack.includes(needle);
-    });
-  }, [projects, category, query]);
+    if (category === "semua") {
+      return projects;
+    }
+    return projects.filter((project) => project.category === category);
+  }, [projects, category]);
 
+  const visibleProjects = limit ? filtered.slice(0, limit) : filtered;
   const hasDemoEntries = projects.some((item) => item.isDemoConcept);
   const HeadingTag = headingAs;
 
@@ -88,7 +78,7 @@ export function PortfolioSection({
           ) : null}
         </div>
 
-        <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8">
           <div
             role="group"
             aria-label="Filter kategori karya"
@@ -113,36 +103,19 @@ export function PortfolioSection({
               );
             })}
           </div>
-
-          <div className="w-full sm:max-w-[260px]">
-            <label htmlFor="portfolio-search" className="sr-only">
-              Cari karya berdasarkan judul atau teknologi
-            </label>
-            <input
-              id="portfolio-search"
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Cari judul atau teknologi..."
-              className="min-h-[44px] w-full rounded-lg border border-border-control bg-canvas px-3.5 text-sm text-ink placeholder:text-muted"
-            />
-          </div>
         </div>
 
         {filtered.length === 0 ? (
           <div className="mt-10 rounded-xl border border-divider bg-surface p-8 text-center">
             <p className="text-base font-medium text-ink">
-              Tidak ada karya yang cocok dengan filter saat ini.
+              Tidak ada karya pada kategori ini.
             </p>
             <p className="mt-1.5 text-sm text-muted">
-              Coba ubah kata kunci pencarian atau tampilkan semua kategori.
+              Coba tampilkan semua kategori untuk melihat seluruh karya.
             </p>
             <button
               type="button"
-              onClick={() => {
-                setCategory("semua");
-                setQuery("");
-              }}
+              onClick={() => setCategory("semua")}
               className="btn-secondary mt-5"
             >
               Reset Filter
@@ -150,9 +123,10 @@ export function PortfolioSection({
           </div>
         ) : (
           <ul className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-9">
-            {filtered.map((project, idx) => {
+            {visibleProjects.map((project, idx) => {
               const isFeaturedFullRow =
-                filtered.length % 2 === 1 && idx === filtered.length - 1;
+                visibleProjects.length % 2 === 1 &&
+                idx === visibleProjects.length - 1;
               return (
                 <li
                   key={project.id}
@@ -224,7 +198,7 @@ export function PortfolioSection({
                         href={`/karya/${project.slug}`}
                         className="inline-flex min-h-[44px] items-center text-sm font-medium text-primary underline-offset-4 hover:underline"
                       >
-                        Detail studi kasus
+                        Detail
                       </Link>
                     </div>
                   </div>

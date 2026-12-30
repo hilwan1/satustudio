@@ -59,8 +59,9 @@ Seluruh biaya di bawah adalah estimasi awal (*start from*). Harga akhir menyesua
 | :--- | :--- | :--- | :--- |
 | **Abadirent** | Landing Page | Next.js | [abadirent.vercel.app](https://abadirent.vercel.app) |
 | **Kayzura Tour and Travel** | Web Kustom | Laravel 13, MySQL | [kayzuratourandtravel.com](https://kayzuratourandtravel.com) |
-| **OrderQu** | Web Kustom | Python REST API, Laravel 12, MySQL | [orderqu.id](https://orderqu.id) |
+| **OrderQu** | Web Kustom | Python REST API, Laravel 12, MySQL, API Payment Gateway Integration | [orderqu.id](https://orderqu.id) |
 | **Penerbit Berkisah** | Company Profile | Laravel 12, MySQL | [penerbitberkisah.com](https://penerbitberkisah.com) |
+| **Nextalent** | Web Kustom | Laravel 12, Livewire, Alpine.js, AI API Integration, MySQL | [nextalent.my](https://nextalent.my) |
 
 ---
 

@@ -1,6 +1,7 @@
 import { Testimonials } from "@/components/ui/unique-testimonial";
 import { siteController } from "@/controllers/SiteController";
 import { JsonLdScript } from "@/views/components/JsonLdScript";
+import { StudioHighlightToast } from "@/views/components/StudioHighlightToast";
 import { SiteFooter } from "@/views/layout/SiteFooter";
 import { SiteHeader } from "@/views/layout/SiteHeader";
 import { BlogSection } from "@/views/sections/BlogSection";
@@ -29,7 +30,7 @@ export default function HomePage() {
         <PillarsSection services={vm.services} workflow={vm.workflow} />
         <WhyChooseSection profile={vm.profile} />
         <Testimonials projects={vm.projects} />
-        <PortfolioSection projects={vm.projects} />
+        <PortfolioSection projects={vm.projects} limit={4} />
         <PricingSection profile={vm.profile} plans={vm.pricing} />
         <FaqSection faqs={vm.faqs} />
         <BlogSection posts={vm.blogPosts} limit={2} />
@@ -37,6 +38,7 @@ export default function HomePage() {
         <ClosingCtaSection profile={vm.profile} />
       </main>
       <SiteFooter profile={vm.profile} services={vm.services} />
+      <StudioHighlightToast projects={vm.projects} />
     </div>
   );
 }

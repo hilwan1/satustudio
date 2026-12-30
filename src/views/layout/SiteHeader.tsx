@@ -23,6 +23,7 @@ const FEATURED_PORTFOLIO_LINKS = [
   { label: "Kayzura Tour & Travel", href: "/karya/kayzura-tour-and-travel" },
   { label: "OrderQu", href: "/karya/orderqu" },
   { label: "Penerbit Berkisah", href: "/karya/penerbit-berkisah" },
+  { label: "Nextalent", href: "/karya/nextalent" },
 ];
 
 export function SiteHeader({
@@ -38,6 +39,15 @@ export function SiteHeader({
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [mobileOpen]);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 12);
@@ -69,9 +79,9 @@ export function SiteHeader({
   return (
     <header
       ref={headerRef}
-      className={`pointer-events-none sticky top-0 z-40 w-full px-3 sm:px-4 ${
-        servicesOpen && !scrolled ? "bg-canvas" : ""
-      }`}
+      className={`pointer-events-none sticky top-0 w-full px-3 sm:px-4 ${
+        mobileOpen ? "z-50" : "z-40"
+      } ${servicesOpen && !scrolled ? "bg-canvas" : ""}`}
     >
       <div
         className={`relative z-40 flex h-[76px] items-center justify-center md:h-[84px] ${
@@ -268,71 +278,203 @@ export function SiteHeader({
         </>
       ) : null}
 
-      {mobileOpen ? (
-        <div
-          id="mobile-nav-panel"
-          className={`pointer-events-auto absolute inset-x-3 top-full z-40 border border-divider bg-canvas shadow-[0_12px_32px_rgba(20,25,23,0.1)] md:hidden ${
-            scrolled ? "mt-1 rounded-2xl" : "rounded-2xl"
-          }`}
-        >
-          <nav
-            aria-label="Navigasi mobile"
-            className="studio-container flex flex-col gap-1 py-4"
+      <div
+        aria-hidden="true"
+        onClick={() => setMobileOpen(false)}
+        className={`fixed inset-0 z-40 bg-ink/25 transition-opacity duration-300 ease-out md:hidden ${
+          mobileOpen
+            ? "pointer-events-auto opacity-100"
+            : "pointer-events-none opacity-0"
+        }`}
+      />
+
+      <aside
+        id="mobile-nav-panel"
+        aria-label="Navigasi mobile"
+        aria-hidden={!mobileOpen}
+        style={{
+          transform: mobileOpen ? "translateX(0)" : "translateX(100%)",
+        }}
+        className={`fixed inset-y-0 right-0 z-50 flex h-[100dvh] w-full flex-col bg-canvas transition-[transform,visibility] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] md:hidden ${
+          mobileOpen
+            ? "pointer-events-auto visible"
+            : "pointer-events-none invisible"
+        }`}
+      >
+        <div className="flex h-[72px] shrink-0 items-center justify-between border-b border-divider px-5">
+          <Link
+            href="/"
+            onClick={() => setMobileOpen(false)}
+            className="inline-flex min-h-[44px] items-center rounded-lg"
+            aria-label={`${brandName} beranda`}
           >
-            <p className="px-2 pt-1 text-xs font-medium text-muted">Layanan</p>
-            {services.map((service) => (
-              <Link
-                key={service.id}
-                href={`/layanan/${service.slug}`}
-                onClick={() => setMobileOpen(false)}
-                className="flex min-h-[44px] items-center rounded-lg px-2 text-base font-medium text-ink hover:bg-surface"
-              >
-                {service.title}
-              </Link>
-            ))}
-            <div className="my-2 border-t border-divider" />
-            <Link
-              href="/karya"
-              onClick={() => setMobileOpen(false)}
-              className="flex min-h-[44px] items-center rounded-lg px-2 text-base font-medium text-ink hover:bg-surface"
+            <BrandMark brandName={brandName} size={24} />
+          </Link>
+          <button
+            type="button"
+            onClick={() => setMobileOpen(false)}
+            aria-label="Tutup menu"
+            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-ink transition hover:bg-surface-warm"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              aria-hidden="true"
+              className="h-5 w-5"
             >
-              Karya
-            </Link>
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+
+        <nav className="flex flex-1 flex-col gap-6 overflow-y-auto px-5 py-6">
+          <div className="flex flex-col gap-1">
             <Link
               href="/#harga"
               onClick={() => setMobileOpen(false)}
-              className="flex min-h-[44px] items-center rounded-lg px-2 text-base font-medium text-ink hover:bg-surface"
+              className="flex min-h-[44px] items-center rounded-lg px-1 text-[0.9375rem] font-medium text-ink transition hover:text-primary"
             >
               Harga
             </Link>
             <Link
               href="/blog"
               onClick={() => setMobileOpen(false)}
-              className="flex min-h-[44px] items-center rounded-lg px-2 text-base font-medium text-ink hover:bg-surface"
+              className="flex min-h-[44px] items-center rounded-lg px-1 text-[0.9375rem] font-medium text-ink transition hover:text-primary"
             >
               Blog
             </Link>
             <Link
               href="/#faq"
               onClick={() => setMobileOpen(false)}
-              className="flex min-h-[44px] items-center rounded-lg px-2 text-base font-medium text-ink hover:bg-surface"
+              className="flex min-h-[44px] items-center rounded-lg px-1 text-[0.9375rem] font-medium text-ink transition hover:text-primary"
             >
               FAQ
             </Link>
-            <div className="mt-3 flex flex-col gap-2.5 pb-2">
-              <a
-                href={waHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setMobileOpen(false)}
-                className="btn-primary w-full"
-              >
-                Chat Sekarang
-              </a>
+          </div>
+
+          <div>
+            <p className="px-1 text-[0.9375rem] font-medium text-ink">
+              Layanan
+            </p>
+            <div className="mt-4 flex flex-col gap-4">
+              {services.map((service, idx) => (
+                <Link
+                  key={service.id}
+                  href={`/layanan/${service.slug}`}
+                  onClick={() => setMobileOpen(false)}
+                  className="group flex items-start gap-3.5 rounded-xl p-1 transition hover:bg-surface"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-canvas shadow-[0_6px_14px_rgba(20,25,23,0.12)] ${
+                      MEGA_TILE_STYLES[idx % MEGA_TILE_STYLES.length]
+                    }`}
+                  >
+                    {idx === 0 ? (
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.9"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="h-5 w-5"
+                      >
+                        <rect x="3" y="4" width="18" height="13" rx="2" />
+                        <path d="M8 21h8M12 17v4" />
+                      </svg>
+                    ) : idx === 1 ? (
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.9"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="h-5 w-5"
+                      >
+                        <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4.5A2.5 2.5 0 0 1 2 14.5Z" />
+                        <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h5.5A2.5 2.5 0 0 0 22 14.5Z" />
+                      </svg>
+                    ) : (
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.9"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="h-5 w-5"
+                      >
+                        <path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14" />
+                      </svg>
+                    )}
+                  </span>
+                  <span className="min-w-0 flex-1 pt-0.5">
+                    <span className="block text-[0.9375rem] font-semibold leading-snug text-ink transition group-hover:text-primary">
+                      {service.title}
+                    </span>
+                    <span className="mt-0.5 block text-xs leading-relaxed text-body">
+                      {service.idealFor.split(",")[0]}
+                    </span>
+                  </span>
+                </Link>
+              ))}
             </div>
-          </nav>
+          </div>
+
+          <div>
+            <p className="px-1 text-[0.9375rem] font-medium text-ink">
+              Portofolio
+            </p>
+            <Link
+              href="/karya"
+              onClick={() => setMobileOpen(false)}
+              className="group mt-4 flex items-start gap-3.5 rounded-xl p-1 transition hover:bg-surface"
+            >
+              <span
+                aria-hidden="true"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-surface-warm text-muted"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.9"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="h-5 w-5"
+                >
+                  <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
+                </svg>
+              </span>
+              <span className="min-w-0 flex-1 pt-0.5">
+                <span className="block text-[0.9375rem] font-semibold leading-snug text-ink transition group-hover:text-primary">
+                  Arsip Karya
+                </span>
+                <span className="mt-0.5 block text-xs leading-relaxed text-body">
+                  Jelajahi proyek nyata dan tautan demo website yang sudah tayang.
+                </span>
+              </span>
+            </Link>
+          </div>
+        </nav>
+
+        <div className="shrink-0 border-t border-divider p-5">
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMobileOpen(false)}
+            className="btn-primary w-full"
+          >
+            Chat Sekarang
+          </a>
         </div>
-      ) : null}
+      </aside>
     </header>
   );
 }

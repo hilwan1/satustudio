@@ -167,7 +167,7 @@ export const PROJECTS_DATA: Array<Omit<ProjectDTO, "categoryLabel">> = [
       "Antarmuka layanan cek plagiarisme dan cek AI berbasis Laravel 12",
       "Pengelolaan pesanan dan data dokumen pada database MySQL",
     ],
-    stack: ["Python REST API", "Laravel 12", "MySQL"],
+    stack: ["Python REST API", "Laravel 12", "MySQL", "API Payment Gateway Integration"],
     challenge:
       "Layanan pengecekan naskah dan proposal membutuhkan mesin pemrosesan mandiri yang terpisah dari antarmuka pemesanan agar alur kerja tetap rapi.",
     approach:
@@ -210,6 +210,31 @@ export const PROJECTS_DATA: Array<Omit<ProjectDTO, "categoryLabel">> = [
     testimonialRating: 5,
     testimonialQuote:
       "Website company profile yang dibuat tampil profesional, mudah dikelola, dan sesuai dengan identitas brand kami. Hasil akhirnya rapi, responsif di berbagai perangkat, dan pengerjaannya tepat waktu.",
+  },
+  {
+    id: "prj-nextalent",
+    slug: "nextalent",
+    title: "Nextalent",
+    category: "web-kustom",
+    summary:
+      "Website job portal berbasis AI yang membaca resume kandidat untuk disimpan otomatis ke profil, dilengkapi fitur pencocokan lowongan (AI match) dan integrasi fitur AI lainnya menggunakan Laravel 12, Livewire, Alpine.js, AI API, serta MySQL.",
+    subjectLabel: "Proyek web kustom: job portal berbasis AI",
+    isDemoConcept: false,
+    deliverables: [
+      "Pembacaan resume berbasis AI untuk menyimpan data kandidat ke profil dengan mudah",
+      "Fitur pencocokan AI match antara profil resume kandidat dan daftar lowongan",
+      "Integrasi AI API dengan antarmuka interaktif berbasis Laravel 12, Livewire, Alpine.js, dan MySQL",
+    ],
+    stack: ["Laravel 12", "Livewire", "Alpine.js", "AI API Integration", "MySQL"],
+    challenge:
+      "Kandidat sering harus mengisi ulang data profil dari CV secara manual serta kesulitan memilih lowongan yang sesuai dengan latar belakang dan pengalamannya.",
+    approach:
+      "Membangun platform job portal dengan Laravel 12, Livewire, Alpine.js, dan database MySQL yang terintegrasi dengan AI API untuk membaca resume ke profil dan menghitung kecocokan lowongan.",
+    outcomeNote:
+      "Website digunakan sebagai platform job portal berbasis AI dengan fitur AI match dan pengolahan resume di nextalent.my.",
+    demoUrl: "https://nextalent.my",
+    coverImage: "/portofolio/nextalent.webp",
+    coverAlt: "Tampilan website job portal berbasis AI Nextalent",
   },
 ];
 
