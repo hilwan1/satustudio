@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { siteController } from "@/controllers/SiteController";
+import { RouteLoader } from "@/views/components/RouteLoader";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -78,6 +79,7 @@ export default function RootLayout({
         <a href="#konten-utama" className="skip-link">
           Lewati ke konten utama
         </a>
+        <RouteLoader />
         {children}
       </body>
     </html>
