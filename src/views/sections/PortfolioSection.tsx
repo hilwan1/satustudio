@@ -144,7 +144,7 @@ export function PortfolioSection({
                       className="block w-full rounded-xl"
                       aria-label={`Buka demo ${project.title} di tab baru`}
                     >
-                      <ProjectPreviewArt project={project} />
+                      <ProjectPreviewArt project={project} showHoverEye />
                     </a>
                   ) : (
                     <Link
@@ -152,7 +152,7 @@ export function PortfolioSection({
                       className="block w-full rounded-xl"
                       aria-label={`Lihat detail ${project.title}`}
                     >
-                      <ProjectPreviewArt project={project} />
+                      <ProjectPreviewArt project={project} showHoverEye />
                     </Link>
                   )}
 

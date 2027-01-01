@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { siteController } from "@/controllers/SiteController";
+import { IntroSplash } from "@/views/components/IntroSplash";
 import { RouteLoader } from "@/views/components/RouteLoader";
 import "./globals.css";
 
@@ -79,6 +80,7 @@ export default function RootLayout({
         <a href="#konten-utama" className="skip-link">
           Lewati ke konten utama
         </a>
+        <IntroSplash />
         <RouteLoader />
         {children}
       </body>
